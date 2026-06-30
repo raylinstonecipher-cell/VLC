@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Curation Station | Scissortail Elementary VLC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Fredoka One"', 'cursive'],
+                        body: ['"Nunito"', 'sans-serif'],
+                        heading: ['"Baloo 2"', 'cursive'],
+                    },
+                    colors: {
+                        scissortail: {
+                            blue: '#3b82f6',
+                            red: '#ef4444',
+                            yellow: '#f59e0b',
+                            green: '#10b981',
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                            dark: '#1e293b',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .brutal-btn {
+            box-shadow: 4px 4px 0px 0px #1e293b;
+            border: 3px solid #1e293b;
+            transition: all 0.2s ease;
+        }
+        .brutal-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #1e293b;
+        }
+        .brutal-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #1e293b;
+        }
+    </style>
+</head>
+<body class="bg-scissortail-light font-body text-scissortail-dark p-6 md:p-12">
+    <!-- Header Block -->
+    <div class="max-w-6xl mx-auto bg-scissortail-yellow rounded-3xl p-8 border-4 border-scissortail-dark shadow-[-8px_8px_0px_0px_rgba(30,41,59,1)] mb-10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <span class="bg-white text-scissortail-dark font-black px-4 py-1.5 rounded-full text-xs uppercase border-2 border-scissortail-dark shadow-sm inline-block mb-3">VLC Information Curation</span>
+                <h1 class="text-4xl md:text-5xl font-display text-scissortail-dark leading-tight">Student Curation Station</h1>
+                <p class="font-heading font-black text-gray-800 mt-2 text-lg">Gather resources, write critical reflections, and publish conceptual knowledge maps.</p>
+            </div>
+            <button onclick="window.close()" class="brutal-btn bg-white text-scissortail-dark font-heading font-black px-6 py-2.5 rounded-xl text-sm self-start md:self-auto flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to VLC
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Portfolios & Curated List (7 cols) -->
+        <div class="lg:col-span-7 space-y-8">
+            
+            <!-- Portfolio Category Selector -->
+            <div class="bg-white rounded-3xl p-6 border-4 border-scissortail-dark shadow-[-6px_6px_0px_0px_rgba(30,41,59,1)]">
+                <h3 class="text-xl font-display text-scissortail-blue mb-4 flex items-center justify-between">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-folder-tree"></i> Curation Portfolios</span>
+                    <button onclick="createNewPortfolio()" class="text-xs bg-scissortail-blue text-white px-2.5 py-1.5 rounded border border-gray-800 hover:bg-blue-600 transition shadow">+ New Category</button>
+                </h3>
+                <div class="flex flex-wrap gap-2.5" id="portfolio-tabs">
+                    <!-- Dynamic rendering of tabs -->
+                </div>
+            </div>
+
+            <!-- List of Curated Items -->
+            <div class="bg-white rounded-3xl p-6 border-4 border-scissortail-dark shadow-[-6px_6px_0px_0px_rgba(30,41,59,1)]">
+                <h3 class="text-xl font-display text-scissortail-purple mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-bookmark"></i>
+                    Curated Materials List
+                </h3>
+                
+                <div class="space-y-4 max-h-[400px] overflow-y-auto pr-1" id="curated-items-list">
+                    <!-- dynamic items list -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Add Item Form & Visualization Map (5 cols) -->
+        <div class="lg:col-span-5 space-y-8">
+            
+            <!-- Add New Resource Form -->
+            <div class="bg-white rounded-3xl p-6 border-4 border-scissortail-dark shadow-[-6px_6px_0px_0px_rgba(30,41,59,1)]">
+                <h3 class="text-lg font-display text-scissortail-green mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle"></i> Add Curated Item
+                </h3>
+                
+                <form onsubmit="addCuratedItem(event)" class="space-y-3.5 font-heading text-sm">
+                    <div>
+                        <label class="block font-black text-gray-500 mb-1">Resource Title:</label>
+                        <input type="text" id="item-title" required placeholder="e.g. Photosynthesis for Kids" class="w-full border-2 border-gray-800 rounded-xl p-2 focus:outline-none focus:border-scissortail-green shadow-inner">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-black text-gray-500 mb-1">Resource Type:</label>
+                            <select id="item-type" class="w-full border-2 border-gray-800 rounded-xl p-2 bg-white focus:outline-none focus:border-scissortail-green">
+                                <option value="Book">Book</option>
+                                <option value="Video">Video</option>
+                                <option value="Article">Article</option>
+                                <option value="Link">Web Link</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-black text-gray-500 mb-1">Source URL/Info:</label>
+                            <input type="text" id="item-source" placeholder="e.g. YouTube, Library" class="w-full border-2 border-gray-800 rounded-xl p-2 focus:outline-none focus:border-scissortail-green shadow-inner">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block font-black text-gray-500 mb-1">Critical Reflection / Notes:</label>
+                        <textarea id="item-reflection" required rows="3" placeholder="Why is this resource useful? How does it contribute to your portfolio topic?" class="w-full border-2 border-gray-800 rounded-xl p-2 focus:outline-none focus:border-scissortail-green shadow-inner resize-none"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full brutal-btn bg-scissortail-green text-white font-black py-2 rounded-xl text-sm hover:bg-green-600 transition">Curate Item</button>
+                </form>
+            </div>
+
+            <!-- Conceptual Network Map Visualization -->
+            <div class="bg-white rounded-3xl p-6 border-4 border-scissortail-dark shadow-[-6px_6px_0px_0px_rgba(30,41,59,1)]">
+                <h3 class="text-lg font-display text-scissortail-pink mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-nodes"></i> Knowledge Network Map
+                </h3>
+                <p class="font-heading font-bold text-[10px] text-gray-500 mb-4 uppercase">Visual association schema drawn in real-time</p>
+                
+                <div class="border-2 border-gray-300 rounded-2xl overflow-hidden bg-gray-50">
+                    <canvas id="network-canvas" class="w-full bg-white block" width="360" height="280"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script Block -->
+    <script>
+        // Core Curation Database schema
+        const defaultCurationDb = {
+            "Plant Life Cycle": [
+                { id: 1, title: "The Tiny Seed", type: "Book", source: "Open Library", reflection: "Written by Eric Carle. Explains how seeds travel across wind and soil to germinate. Very helpful for early science readers." },
+                { id: 2, title: "Photosynthesis Clip", type: "Video", source: "YouTube Classroom", reflection: "Visual guide showing how plant leaves absorb solar energy, water, and gas to synthesize sugars." },
+                { id: 3, title: "Gale Plants Database", type: "Article", source: "Gale Elementary Portal", reflection: "Lists plant scientific taxonomies, plant root structures, and differences between flowering species." }
+            ],
+            "Space Explorers": [
+                { id: 4, title: "First Man on Moon", type: "Book", source: "Library Corner", reflection: "Biography detailing Neil Armstrong's flight checklist, lunar module controls, and historical moon landing." },
+                { id: 5, title: "Apollo 11 Flight", type: "Article", source: "NASA Kids Club", reflection: "Detailed technical summary of Saturn V stages, orbital trans-lunar injections, and safety escape engines." }
+            ]
+        };
+
+        let curationDb = {};
+        let selectedPortfolio = "Plant Life Cycle";
+
+        function initCurationStation() {
+            // Load from LocalStorage if existing, otherwise load default
+            const local = localStorage.getItem('scissortail_curation_db');
+            if (local) {
+                try {
+                    curationDb = JSON.parse(local);
+                } catch(e) {
+                    curationDb = defaultCurationDb;
+                }
+            } else {
+                curationDb = defaultCurationDb;
+            }
+            
+            renderPortfolioTabs();
+            renderCuratedItems();
+            setTimeout(drawCurationNetwork, 100);
+            
+            // Adjust canvas sizing for high DPI
+            const canvas = document.getElementById('network-canvas');
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = 360 * dpr;
+            canvas.height = 280 * dpr;
+            ctx.scale(dpr, dpr);
+        }
+
+        function saveToLocal() {
+            localStorage.setItem('scissortail_curation_db', JSON.stringify(curationDb));
+        }
+
+        function renderPortfolioTabs() {
+            const container = document.getElementById('portfolio-tabs');
+            if(!container) return;
+            
+            container.innerHTML = '';
+            Object.keys(curationDb).forEach(name => {
+                const btn = document.createElement('button');
+                btn.textContent = name;
+                if(name === selectedPortfolio) {
+                    btn.className = "brutal-btn bg-scissortail-yellow text-scissortail-dark px-3 py-1.5 rounded-xl font-heading font-black border-2 border-scissortail-dark text-xs";
+                } else {
+                    btn.className = "brutal-btn bg-white text-scissortail-dark px-3 py-1.5 rounded-xl font-heading font-bold hover:bg-scissortail-yellow hover:-translate-y-0.5 transition text-xs";
+                }
+                btn.onclick = () => {
+                    selectedPortfolio = name;
+                    renderPortfolioTabs();
+                    renderCuratedItems();
+                    drawCurationNetwork();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderCuratedItems() {
+            const listEl = document.getElementById('curated-items-list');
+            if(!listEl) return;
+            
+            const items = curationDb[selectedPortfolio] || [];
+            listEl.innerHTML = '';
+            
+            if(items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 font-heading font-bold text-gray-400 italic text-sm">
+                        No materials curated in this category yet. Use the form to start collecting!
+                    </div>
+                `;
+                return;
+            }
+            
+            items.forEach(item => {
+                let iconClass = "fa-solid fa-book text-scissortail-blue bg-blue-50 border-blue-200";
+                if(item.type === 'Video') iconClass = "fa-solid fa-video text-scissortail-red bg-red-50 border-red-200";
+                if(item.type === 'Article') iconClass = "fa-solid fa-file-invoice text-scissortail-green bg-green-50 border-green-200";
+                if(item.type === 'Link') iconClass = "fa-solid fa-link text-scissortail-purple bg-purple-50 border-purple-200";
+                
+                listEl.innerHTML += `
+                    <div class="bg-gray-50/50 p-4 border border-gray-200 rounded-2xl relative shadow-sm hover:shadow transition animate-[fadeIn_0.3s_ease-in-out]">
+                        <div class="flex items-center gap-3 border-b border-gray-200 pb-2.5 mb-2.5">
+                            <div class="w-8 h-8 rounded-lg border flex items-center justify-center ${iconClass.split(' ').slice(1).join(' ')} shrink-0">
+                                <i class="${iconClass.split(' ').slice(0,2).join(' ')}"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-sm text-gray-800">${item.title}</h4>
+                                <span class="block text-[9px] font-heading font-black text-gray-400 uppercase">Source: ${item.source || 'VLC Reference'}</span>
+                            </div>
+                        </div>
+                        <p class="font-heading font-semibold text-xs text-gray-600 leading-relaxed mb-1 pr-6">${item.reflection}</p>
+                        <button onclick="deleteCuratedItem(${item.id})" class="absolute right-4 top-4 text-gray-400 hover:text-scissortail-red transition text-xs" title="Remove Resource"><i class="fa-regular fa-trash-can text-sm"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        window.createNewPortfolio = () => {
+            const name = prompt("Enter a name for the new Portfolio category:").trim();
+            if(!name) return;
+            if(curationDb[name]) {
+                alert("This portfolio name already exists.");
+                return;
+            }
+            
+            curationDb[name] = [];
+            selectedPortfolio = name;
+            saveToLocal();
+            renderPortfolioTabs();
+            renderCuratedItems();
+            drawCurationNetwork();
+        };
+
+        window.addCuratedItem = (event) => {
+            event.preventDefault();
+            const titleInput = document.getElementById('item-title');
+            const typeSelect = document.getElementById('item-type');
+            const sourceInput = document.getElementById('item-source');
+            const reflectionInput = document.getElementById('item-reflection');
+            
+            if(!titleInput || !reflectionInput) return;
+            
+            const title = titleInput.value.trim();
+            const type = typeSelect.value;
+            const source = sourceInput.value.trim() || 'VLC Portal';
+            const reflection = reflectionInput.value.trim();
+            
+            if(!title || !reflection) return;
+            
+            if(!curationDb[selectedPortfolio]) {
+                curationDb[selectedPortfolio] = [];
+            }
+            
+            const newItem = {
+                id: Date.now(),
+                title,
+                type,
+                source,
+                reflection
+            };
+            
+            curationDb[selectedPortfolio].unshift(newItem);
+            saveToLocal();
+            renderCuratedItems();
+            drawCurationNetwork();
+            
+            // Reset fields
+            titleInput.value = '';
+            sourceInput.value = '';
+            reflectionInput.value = '';
+        };
+
+        window.deleteCuratedItem = (itemId) => {
+            if(!confirm("Are you sure you want to remove this curated resource?")) return;
+            
+            const list = curationDb[selectedPortfolio] || [];
+            curationDb[selectedPortfolio] = list.filter(item => item.id !== itemId);
+            saveToLocal();
+            renderCuratedItems();
+            drawCurationNetwork();
+        };
+
+        function drawCurationNetwork() {
+            const canvas = document.getElementById('network-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const w = canvas.width / dpr;
+            const h = canvas.height / dpr;
+            ctx.clearRect(0, 0, w, h);
+            
+            const items = curationDb[selectedPortfolio] || [];
+            const portfolioName = selectedPortfolio;
+            
+            // Central Hub coordinate
+            const cx = w / 2;
+            const cy = h / 2;
+            
+            // Draw connection lines first
+            if (items.length > 0) {
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 3;
+                items.forEach((item, idx) => {
+                    const angle = (idx / items.length) * 2 * Math.PI;
+                    const radius = Math.min(w, h) * 0.33;
+                    const nx = cx + radius * Math.cos(angle);
+                    const ny = cy + radius * Math.sin(angle);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(nx, ny);
+                    ctx.stroke();
+                });
+            }
+            
+            // Draw Central Hub Node
+            ctx.fillStyle = '#f59e0b'; // Yellow
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 46, 0, 2*Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 9px "Fredoka One"';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Wrap text for central node
+            const words = portfolioName.split(' ');
+            if(words.length === 1) {
+                ctx.fillText(words[0].substring(0,10), cx, cy);
+            } else if(words.length === 2) {
+                ctx.fillText(words[0], cx, cy - 6);
+                ctx.fillText(words[1], cx, cy + 6);
+            } else {
+                ctx.fillText(words[0], cx, cy - 10);
+                ctx.fillText(words[1], cx, cy);
+                ctx.fillText(words.slice(2).join(' '), cx, cy + 10);
+            }
+            
+            // Draw Curated Nodes
+            items.forEach((item, idx) => {
+                const angle = (idx / items.length) * 2 * Math.PI;
+                const radius = Math.min(w, h) * 0.33;
+                const nx = cx + radius * Math.cos(angle);
+                const ny = cy + radius * Math.sin(angle);
+                
+                let color = '#3b82f6'; // Book
+                let iconChar = 'B';
+                if(item.type === 'Video') { color = '#ef4444'; iconChar = 'V'; }
+                if(item.type === 'Article') { color = '#10b981'; iconChar = 'A'; }
+                if(item.type === 'Link') { color = '#8b5cf6'; iconChar = 'L'; }
+                
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(nx, ny, 22, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.stroke();
+                
+                // Label Node
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 8px "Nunito"';
+                const labelText = item.title.length > 10 ? item.title.substring(0, 8) + '..' : item.title;
+                ctx.fillText(labelText, nx, ny + 32);
+                
+                // Inside character symbol
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px "Fredoka One"';
+                ctx.fillText(iconChar, nx, ny);
+            });
+        }
+
+        // Initialize on DOM load
+        window.addEventListener('DOMContentLoaded', initCurationStation);
+    </script>
+</body>
+</html>
